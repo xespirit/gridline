@@ -1,0 +1,24 @@
+[package]
+name = "gridline"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+default-run = "gridline"
+
+[dependencies]
+anyhow = "1.0.104"
+crossterm = "0.29.0"
+portable-pty = "0.9.0"
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm", "layout-cache"] }
+ratatui-textarea = { version = "0.9.3", features = ["search"] }
+serde = { version = "1.0.229", features = ["derive"] }
+sysinfo = { version = "0.39.6", default-features = false, features = ["disk", "network", "system"] }
+thiserror = "2.0.21"
+toml = "1.1.8"
+tracing = "0.1.44"
+tui-term = "0.3.4"
+# tui-term's VT100 backend accepts the 0.16.x parser API.
+vt100 = "0.16.2"
+
+[target."cfg(unix)".dependencies]
+libc = "0.2.191"
